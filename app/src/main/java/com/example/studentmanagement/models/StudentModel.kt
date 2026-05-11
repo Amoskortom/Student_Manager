@@ -1,29 +1,16 @@
 package com.example.studentmanagement.models
 
-import android.content.Context
-import android.net.Uri
-import android.provider.ContactsContract
-import androidx.navigation.NavController
+enum class FeeStatus { PAID, PARTIAL, UNPAID }
 
-data class StudentViewModel(
-    var id: String?=null,
-    var name: String?=null,
-    var email: ContactsContract.CommonDataKinds.Email,
-    var phone: String?=null,
-    var gender: String?=null,
-    var date_of_visit: String?,
-    var imageUrl: String?=null,
-    var age: String?=null,
-) {
-    fun uploadStudent(
-        imageUri: Uri?,
-        name: String,
-        age: String,
-        phone: String,
-        gender: String,
-        dateOfVisit: String,
-        context: Context,
-        navController: NavController
-    ) {
-    }
-}
+data class Student(
+    val id: String,
+    val name: String,
+    val grade: String,
+    val email: String,
+    val phone: String,
+    val feeStatus: FeeStatus,
+    val classFee: Double,
+    val paidAmount: Double,
+    val admissionDate: String,
+    val imageUrl: String? = null
+)
